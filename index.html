@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Карты Инструментов - HR: Высшая Лига</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --gold: #d4af37;
+            --red: #e11d48;
+            --blue: #2563eb;
+            --green: #16a34a;
+            --card-width: 280px;
+            --card-height: 420px;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px;
+            color: white;
+        }
+
+        .card {
+            width: var(--card-width);
+            height: var(--card-height);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #1e293b 0%, #020617 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+        }
+
+        /* Тонкая рамка (фольга) */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid var(--gold);
+            pointer-events: none;
+            opacity: 0.3;
+            border-radius: 8px;
+        }
+
+        /* Индикатор стоимости */
+        .cost-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: 800;
+            font-size: 1.1rem;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .card-header {
+            padding: 20px 20px 5px;
+            z-index: 5;
+        }
+
+        .category-tag {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .tool-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
+            min-height: 2.4em;
+        }
+
+        /* Иллюстрация */
+        .tool-art {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.03);
+            margin: 10px 20px;
+            border-radius: 8px;
+            font-size: 60px;
+            position: relative;
+        }
+
+        .card-body {
+            padding: 10px 20px 20px;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .effect-box {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            flex-grow: 1;
+        }
+
+        .flavor-text {
+            font-size: 0.7rem;
+            font-style: italic;
+            color: #94a3b8;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 8px;
+        }
+
+        /* Цветовые схемы инструментов */
+        .recruitment { border-left: 5px solid var(--red); }
+        .recruitment .category-tag { background: var(--red); color: white; }
+        
+        .strategy { border-left: 5px solid var(--blue); }
+        .strategy .category-tag { background: var(--blue); color: white; }
+
+        .development { border-left: 5px solid var(--green); }
+        .development .category-tag { background: var(--green); color: white; }
+
+        .compensation { border-left: 5px solid var(--gold); }
+        .compensation .category-tag { background: var(--gold); color: black; }
+
+        /* Рубашка колоды Инструментов */
+        .card.back-tools {
+            background: #020617;
+            border: 2px solid #334155;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding: 10px;
+            font-size: 20px;
+        }
+
+        .logo-box {
+            z-index: 10;
+            text-align: center;
+            transform: rotate(-5deg);
+        }
+
+        .logo-box .main {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin: 0;
+            text-shadow: 2px 2px 0 var(--blue), 4px 4px 0 var(--red);
+        }
+
+        .logo-box .sub {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card recruitment">
+        <div class="cost-badge">2</div>
+        <div class="card-header">
+            <span class="category-tag">Подбор</span>
+            <h3 class="tool-title">Executive Search</h3>
+        </div>
+        <div class="tool-art">🎯</div>
+        <div class="card-body">
+            <div class="effect-box">
+                <b>Эффект:</b> Возьмите топ-кандидата из стопки сброса или колоды. +3 к Репутации при закрытии вакансии ТОП-уровня.
+            </div>
+            <div class="flavor-text">"Иногда нужный человек не ищет работу. Вы должны найти его сами."</div>
+        </div>
+    </div>
+
+    <div class="card strategy">
+        <div class="cost-badge">3</div>
+        <div class="card-header">
+            <span class="category-tag">Стратегия</span>
+            <h3 class="tool-title">HR-Аудит</h3>
+        </div>
+        <div class="tool-art">📊</div>
+        <div class="card-body">
+            <div class="effect-box">
+                <b>Эффект:</b> Посмотрите 3 верхние карты колоды «Запросы бизнеса». Одну уберите вниз колоды.
+            </div>
+            <div class="flavor-text">"Прежде чем строить новое, разберитесь, что не так со старым."</div>
+        </div>
+    </div>
+
+    <div class="card development">
+        <div class="cost-badge">1</div>
+        <div class="card-header">
+            <span class="category-tag">Развитие</span>
+            <h3 class="tool-title">Внешний тренинг</h3>
+        </div>
+        <div class="tool-art">💡</div>
+        <div class="card-body">
+            <div class="effect-box">
+                <b>Эффект:</b> Повышает лояльность отдела на +2. Дает возможность перебросить кубик при решении задачи L&D.
+            </div>
+            <div class="flavor-text">"Знания стоят дорого, но невежество обходится еще дороже."</div>
+        </div>
+    </div>
+
+    <div class="card compensation">
+        <div class="cost-badge">4</div>
+        <div class="card-header">
+            <span class="category-tag">C&B</span>
+            <h3 class="tool-title">Грейдирование</h3>
+        </div>
+        <div class="tool-art">⚖️</div>
+        <div class="card-body">
+            <div class="effect-box">
+                <b>Эффект:</b> Снижает стоимость содержания персонала на 1 жетон каждый ход. +5 к Репутации в конце игры.
+            </div>
+            <div class="flavor-text">"Порядок в зарплатах — порядок в головах сотрудников."</div>
+        </div>
+    </div>
+
+    <div class="card back-tools">
+        <div class="pattern">
+            🔍 🤝 🎓 💰 📈 ⚙️ 👥 📄 🔍 🤝 🎓 💰 📈 ⚙️ 👥 📄
+            📈 ⚙️ 👥 📄 🔍 🤝 🎓 💰 📈 ⚙️ 👥 📄 🔍 🤝 🎓 💰
+            🔍 🤝 🎓 💰 📈 ⚙️ 👥 📄 🔍 🤝 🎓 💰 📈 ⚙️ 👥 📄
+        </div>
+        <div class="logo-box">
+            <p class="sub">ИНСТРУМЕНТЫ</p>
+            <h1 class="main">HR</h1>
+            <p class="sub">ВЫСШАЯ ЛИГА</p>
+        </div>
+    </div>
+
+</body>
+</html>
